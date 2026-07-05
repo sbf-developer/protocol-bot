@@ -1,0 +1,28 @@
+[project]
+name = "autist-bot"
+version = "0.1.0"
+description = "Protocol English chatbot — structured intents with friendly rendering"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "pydantic>=2.6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "httpx>=0.27.0", "ruff>=0.3.0"]
+
+[project.scripts]
+autist-bot = "autist_bot.main:main"
+
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
